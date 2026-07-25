@@ -196,7 +196,7 @@ for i in range(limit):
 print(f"Outpur integer list is : {out}")
 
 
-# WAP to find the second most frequently occurring character in a given string. If
+#10 - WAP to find the second most frequently occurring character in a given string. If
 # there are multiple characters with the same frequency, pick the one that appears first in the string.
 
 test = input("Enter a string :")  
