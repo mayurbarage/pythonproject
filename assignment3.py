@@ -237,3 +237,19 @@ for i in range(len(unique_char)):
 print("The second most frequent character is:", out)
         
 
+# 11- WAP that takes a string as input and checks whether all characters in the string
+# are unique. Print True if all characters are unique, otherwise print False.
+
+test = input("Enter a string :").lower()
+for ch in test:
+    char_cnt = 0
+    if test.count(ch) == 1:
+        char_cnt = 0
+    else:
+        char_cnt = char_cnt + 1
+        break
+
+if char_cnt == 0:
+    print("true")
+else:
+    print("false")
