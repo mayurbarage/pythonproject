@@ -253,3 +253,199 @@ if char_cnt == 0:
     print("true")
 else:
     print("false")
+
+
+#12- WAP to accept a list of numbers and separate the even and odd numbers into two different lists. 
+# Sort both lists and print them.
+
+inp = []
+out = []
+out1 = []
+out2 = []
+
+for i in range(0,10):
+    element = int(input(f"Enter number {i+1} : "))
+    inp.append(element)
+
+out = sorted(inp)
+
+for num in out:
+    if num % 2 == 0:
+        out1.append(num)
+    else:
+        out2.append(num)
+
+print(f"Even number list is {out1} : ")
+print(f"Odd number list is {out2} : ")
+
+
+#13- WAP where the user provides a sentence as input. Convert every vowel in the
+# sentence to uppercase and every consonant to lowercase. Print the updated sentence.
+
+statement = input("Enter a statement : ").lower()
+vowels = "aeiou"
+out = ""
+
+for ch in statement:
+    if ch in vowels:
+        out = out + ch.upper()
+    else:
+        out = out + ch
+
+print(f"Updated statement is {out}")
+
+#14- WAP to create a new list where each element is the sum of the digits of the
+# corresponding element in a user-input list. For example, if the input list is [12, 34, 56], the
+# output should be [3, 7, 11].
+
+
+inp = []
+out = []
+
+for i in range(0,5):
+    num = int(input(f"Enter a number {i+1} : "))
+    inp.append(num)
+
+print(f"(Input integer list is{inp}")
+
+for num in inp:
+    sum = 0
+    while num:
+        digit = num % 10
+        sum = sum + digit
+        num = num // 10
+    out.append(sum)
+
+print(f"Output integer list is {out}")
+
+
+#15- WAP that accepts a list of strings. Sort the strings based on their length and print
+# the sorted list. In case of a tie, maintain their original order.
+
+inp = []
+
+for i in range(0,5):
+    strng = input(f"Enter a string number {i+1} : ")
+    inp.append(strng)
+
+print(f"Input string list is{inp}")   
+
+len_cnt = 0
+hold_cnt = -1
+
+for j in range(len(inp)):
+    for k in range(0,(len(inp) - j - 1)):
+        len_cnt1 = 0
+        for char in inp[k]:
+            len_cnt1 = len_cnt1 + 1
+
+        len_cnt2 = 0
+        for char in inp[k+1]:
+            len_cnt2 = len_cnt2 + 1
+
+        if len_cnt1 > len_cnt2:
+            inp[k], inp[k + 1] = inp[k + 1], inp[k]   
+
+print(f"Output string list is {inp}")
+
+
+# 16- WAP that takes a list of integers as input. Replace each negative number with
+# 0, and replace each positive number with its square. Print the updated list.
+
+inp = []
+out = []
+
+for i in range(0,6):
+    num = int(input(f"Enter number {i+1} : "))
+    inp.append(num)
+
+print(f"Input integer list is {inp}")
+
+for num in inp:
+    if num < 0:
+        out.append(0)
+    else:
+        out.append(num ** 2)
+
+print(f"Output integer list is {out}")
+
+
+#17- WAP that takes a string and a character as input. Replace all occurrences of the
+# character with its position in the string. Print the modified string.
+
+inp = input(f"Enter a input string : ").lower()
+ch = input(f"Enter a charatcer : ").lower()
+out = ""
+for i in range(0,len(inp)):
+    if inp[i] == ch:
+        out = out + str(i)
+        print(str(i))
+    else:
+        out = out + inp[i]
+
+print(f"Updated string is : {out}")
+
+
+#18- WAP to accept a sentence and count the number of palindromic words in it.
+# A word is considered palindromic if it reads the same backward as forward.
+
+strng = input("Enter a string a input : ")
+
+inp = strng.split()
+
+cnt = 0
+
+for word in inp:
+    if word == word[::-1]:
+        cnt = cnt + 1
+
+print(f"Number of palindrome words in statement are : {cnt}")
+
+
+#19- WAP to take two lists of integers as input. Create and print a new list that
+# contains the elements from both lists but removes duplicates.
+
+inp1 = []
+inp2 = []
+out  = []
+for i in range(0,6):
+    num1 = int(input(f"Enter element {i+1} for first list : "))
+    inp1.append(num1)
+
+for j in range(0,6):
+    num2 = int(input(f"Enter element {j+1} for second list : "))
+    inp2.append(num2)
+
+for num1 in inp1:
+    for num2 in inp2:
+        if num1 == num2 and num1 not in out:
+            out.append(num1)
+            break
+        else:
+            out.append(num1)
+            break
+
+for num2 in inp2:
+    if num2 not in out:
+        out.append(num2)
+
+print(f"Output list is {out} : ")
+
+
+#20- WAP that accepts a list of numbers. Calculate and print the sum of all numbers 
+# that are both odd and greater than 10.
+
+inp = []
+out  = []
+for i in range(0,6):
+    num = int(input(f"Enter element {i+1} for first list : "))
+    inp.append(num)
+
+sum = 0 
+for num in inp: 
+    print(num)
+    if num % 2 != 0 and num > 10:
+        sum = sum + num
+
+
+print(f"Output sum is {sum} : ")

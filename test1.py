@@ -1,13 +1,14 @@
-test = input("Enter a string :").lower()
-for ch in test:
-    char_cnt = 0
-    if test.count(ch) == 1:
-        char_cnt = 0
-    else:
-        char_cnt = char_cnt + 1
-        break
+inp = []
+out  = []
+for i in range(0,6):
+    num = int(input(f"Enter element {i+1} for first list : "))
+    inp.append(num)
 
-if char_cnt == 0:
-    print("true")
-else:
-    print("false")
+sum = 0 
+for num in inp: 
+    print(num)
+    if num % 2 != 0 and num > 10:
+        sum = sum + num
+
+
+print(f"Output sum is {sum} : ")
