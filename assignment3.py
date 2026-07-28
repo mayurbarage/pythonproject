@@ -449,3 +449,296 @@ for num in inp:
 
 
 print(f"Output sum is {sum} : ")
+
+
+#21- WAP that takes a list of numbers as input. Rotate the list to the right by k steps,
+# where k is also provided by the user. For example, rotating [1, 2, 3, 4, 5] by 2 steps gives [4, 5, 1, 2, 3].
+
+inp = []
+out  = []
+for i in range(0,5):
+    num = int(input(f"Enter element {i+1} for first list : "))
+    inp.append(num)
+
+k = int(input("Enter a rotation by number : "))
+
+print(f"Input integer list is : {inp}")
+
+out1 = inp[k+1::]
+out2 = inp[:k+1:]
+out = out1 + out2
+
+print(f"Output rotated integer list is : {out}")
+
+#22- WAP to take a string as input. Print the string in reverse order, but keep the
+# positions of digits and special characters unchanged.
+
+#
+#
+#
+#
+#
+#
+
+
+
+
+#23- WAP that accepts a list of integers. Find the three largest distinct elements in the
+# list and print them. If the list has fewer than three distinct elements, indicate so.
+
+inp = []
+out = []
+out1 = []
+cnt = 0
+for i in range(0,5):
+    num = int(input(f"Enter number {i+1} : "))
+    inp.append(num)
+
+out1 = sorted(inp)
+out2 = out1[::-1]
+
+for num1 in out2:
+    if num1 not in out and cnt < 3:
+        out.append(num1)
+        cnt = cnt + 1
+
+if cnt == 3:
+    print(f"Find the max 3 distinct numbers {out} : ")
+else:
+    print(f"There are no 3 distinct numbers : ")
+
+
+#24-WAP that accepts a string as input. Find and print the first repeated character in
+# the string. If no characters are repeated, print an appropriate message.
+
+strng = input(f"Enter a string : ").lower()
+out = ""
+flag = "N"
+for ch in strng:
+    if ch not in out:
+        out = out + ch
+    else:
+        flag = "Y"
+        break
+
+if flag == "Y":
+    print(f"First repeated character in {strng} is {ch}")
+else:
+    print(f"String has no repeated charater")
+
+
+# 25- WAP to accept a list of numbers. For each number, if it is divisible by 3,
+# multiply it by 2. If it is divisible by 5, add 5 to it. If it is divisible by both 3 and 5, divide it by 3.
+# Print the updated list.
+
+inp = []
+out = []
+cnt = 0
+for i in range(0,5):
+    num = int(input(f"Enter number {i+1} : "))
+    inp.append(num)
+
+print(f"Input integer list is {inp}")
+
+for num1 in inp:
+    if num1 % 3 == 0 and num1 % 5 == 0:
+        out.append(int(num1 / 3))
+    elif num1 % 3 == 0:
+        out.append(num1 * 2)
+    elif num1 % 5 == 0:
+        out.append(num1 + 5)
+    else:
+        out.append(num1)
+
+print(f"Updated output integer list is {out}")
+
+#26-WAP that accepts two lists of integers. Check if the two lists are rotations of each other
+
+inp1 = []
+inp2 = []
+out = []
+for i in range(0,5):
+    num1 = int(input(f"Enter number {i+1} of first list : "))
+    inp1.append(num1)
+
+print(f"First integer list is {inp1}")
+
+
+for j in range(0,5):
+    num2 = int(input(f"Enter number {j+1} of second list : "))
+    inp2.append(num2)
+
+print(f"Second integer list is {inp2}")
+
+
+for k in range(len(inp1) - 1, -1, -1):
+    out.append(inp1[k])
+
+print(f"Output list after reversal of first list is {out} ")
+
+if out == inp2:
+    print(f"Both lists are rotation of each other")
+else:
+    print(f"Both lists are not a rotation of each other")
+
+
+#27- WAP to take a list of strings as input. Find and print the longest common prefix
+# among all the strings. If there is no common prefix, print "No common prefix".
+
+
+# inp = []
+# out = ""
+# hold = ""
+# held_cnt = 0
+
+# cnt = 0
+
+# for i in range(0,3):
+#     ch = input(f"Enter string no. {i+1} : ")
+#     inp.append(ch)
+
+# print(f"Input string list is {inp}")
+# k  = 0
+# for i in range(0,len(inp)):
+#     k = i + 1
+#     for j in range(k,len(inp)):
+#         # print(inp[i], inp[j])
+#         held_cnt = cnt
+#         # print(f"held_cnt is {held_cnt}")
+#         out = ""
+#         # print(f"out is {out}")
+#         for ch in inp[i]:
+#             print(f"ch is {ch}")
+#             print(f"inp is {inp[j][0]}")
+#             t = 0
+#             if ch != inp[j][t]:
+#                 print("we are here")
+#                 cnt = 0
+#                 break
+#             elif ch == inp[j][t+1]:
+#                 print(f"Next inp is {inp[j][t+1]}")
+#                 cnt = cnt + 1
+#                 out = out + ch
+#                 t = t + 1
+#         if held_cnt < cnt:
+#             held_cnt = cnt
+#             hold = out
+
+# if cnt > 0:
+#     print(f"The max common prefix is {out}")
+# else:
+#     print(f"There is no max common prefix")
+
+
+#28- WAP that accepts a list of numbers as input. Remove all duplicate elements,
+# keeping only their first occurrences, and print the updated list.
+
+
+inp = []
+out = []
+
+for i in range(0,5):
+    num = int(input(f"Enter integer no. {i+1} : "))
+    inp.append(num)
+
+print(f"Input integer list is {inp}")
+
+for num in inp:
+    if num not in out:
+        out.append(num)
+
+print(f"Output unique integer list is {out}")
+
+
+
+#29- WAP where the user inputs a string and a list of integers representing indices.
+# Remove the characters at the specified indices from the string and print the updated string.
+
+
+inp = []
+out = []
+
+for i in range(0,5):
+    num = int(input(f"Enter integer no. {i+1} : "))
+    inp.append(num)
+
+print(f"Input integer list is {inp}")
+
+k = int(input(f"Enter a index position to be removed from list : "))
+
+for i in range(0, len(inp)):
+    if i !=k:
+        out.append(inp[i])
+
+
+print(f"Output integer list is {out}")
+
+
+#30- WAP to accept a list of integers as input. Find and print all the elements whose
+# value is greater than the sum of their neighbors.
+
+inp = []
+out = []
+
+for i in range(0,5):
+    num = int(input(f"Enter integer no. {i+1} : "))
+    inp.append(num)
+
+print(f"Input integer list is {inp}")
+
+for i in range(0, len(inp)):
+    self_num = inp[i]
+    
+    if i == 0:
+        neighbor_sum = inp[i+1]
+        
+    elif i == len(inp) - 1:  
+        neighbor_sum = inp[i-1]
+        
+    else:
+        neighbor_sum = inp[i-1] + inp[i+1]
+        
+    if self_num > neighbor_sum:
+        out.append(self_num)
+
+print(f"Elements greater than the sum of their neighbors: {out}") 
+        
+#31-Write a program to take a string as input. Generate and print all possible substrings of the
+# string. Substrings should appear in the order they appear in the string.
+
+strng = input(f"Enter a string : ")
+sub_strng = []
+len_strng = len(strng)
+k = 0
+for i in range(0,len_strng):
+    for j in range(i+1, len_strng+1):
+        ch = strng[i:j]
+        sub_strng.append(ch)
+
+print(f"All possible substrings: {sub_strng}")
+
+
+#32- WAP to accept a list of integers and sort it such that all odd numbers appear
+# before even numbers, but both groups remain sorted internally. For example, [5, 2, 9, 8,
+# 3] should become [3, 5, 9, 2, 8].
+
+inp = []
+out1 = []
+out2 = []
+out = []
+
+for i in range(0,5):
+    num = int(input(f"Enter a number {i+1} : "))
+    inp.append(num)
+
+print(f"Input integer list is {inp} ")
+
+for num in inp:
+    if num % 2 == 0:
+        out1.append(num)
+    else:
+        out2.append(num)
+
+out = sorted(out2) + sorted(out1)
+
+print(f"Output merged sorted list is : {out} ")
