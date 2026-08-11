@@ -108,17 +108,17 @@
 
 #inp
 
-d1 = {"a":5, "b":2, "c":6}
-d2 = {"c":9, "d":7, "e":4}
-d3 = d2.copy()
+# d1 = {"a":5, "b":2, "c":6}
+# d2 = {"c":9, "d":7, "e":4}
+# d3 = d2.copy()
 
-for key1, value1 in d1.items():
-    if key1 in d3:
-        d3[key1] = d3[key1] + value1
-    else:
-        d3[key1] = value1
+# for key1, value1 in d1.items():
+#     if key1 in d3:
+#         d3[key1] = d3[key1] + value1
+#     else:
+#         d3[key1] = value1
 
-print(d3)
+# print(d3)
 
 
 # WAP to find the word that occurs the maximum number of times in a paragraph using a dictionary. If multiple
